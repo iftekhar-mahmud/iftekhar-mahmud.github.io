@@ -1,43 +1,54 @@
-function toggleMenu() {
-  const menu = document.querySelector(".menu-links");
-  const icon = document.querySelector(".hamburger-icon");
-  menu.classList.toggle("open");
-  icon.classList.toggle("open");
-  console.log("Menu toggled:", menu.classList.contains("open"));
-}
+// MODERN PORTFOLIO LOGIC
 
+document.addEventListener('DOMContentLoaded', () => {
+    // SCROLL REVEAL EFFECT (SIMPLE)
+    const observerOptions = {
+        threshold: 0.1
+    };
 
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
 
-const roles = ['Assistant Flight Operations Officer', 'Former Analyst', 'CSE Graduate', 'Data Analyst', 'Writer'];
-let currentIndex = 0;
-const roleElement = document.getElementById('role');
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+        observer.observe(card);
+    });
 
-function changeRole() {
-  roleElement.style.opacity = 0; // Fade out
+    // SMOOTH ANCHOR LINK SCROLLING
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const headerOffset = 80;
+                const elementPosition = target.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
-  setTimeout(() => {
-    roleElement.textContent = roles[currentIndex]; // Change text content
-    roleElement.style.opacity = 1; // Fade in
-    currentIndex = (currentIndex + 1) % roles.length; // Move to the next role
-  }, 1000); // 1 second for fading out
-}
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
 
-// Change the role every 3 seconds
-setInterval(changeRole, 3000);  
-
-const menu = document.getElementById("menu-links");
-const icon = document.getElementById("hamburger-icon");
-
-// Toggle menu open/close on hamburger icon click
-icon.addEventListener("click", () => {
-  menu.classList.toggle("open");
-  icon.classList.toggle("open");
-});
-
-// Close menu when clicking any menu link
-menu.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    menu.classList.remove("open");
-    icon.classList.remove("open");
-  });
+    // NAV BACKGROUND CHANGE ON SCROLL
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            nav.style.padding = '1rem 0';
+            nav.style.background = 'rgba(3, 7, 18, 0.95)';
+        } else {
+            nav.style.padding = '1.5rem 0';
+            nav.style.background = 'rgba(3, 7, 18, 0.8)';
+        }
+    });
 });

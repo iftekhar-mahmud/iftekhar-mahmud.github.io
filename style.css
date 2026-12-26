@@ -236,15 +236,51 @@ nav {
 }
 
 .profile-img-container {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid var(--accent-cyan);
-  box-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+  width: 320px;
+  height: 320px;
+  overflow: visible;
   margin-bottom: 2rem;
   position: relative;
   z-index: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.profile-img-container .hero-img {
+  position: absolute;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent-cyan);
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
+  transition: transform 0.4s ease;
+}
+
+.profile-img-container .hero-img-main {
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  z-index: 2;
+}
+
+.profile-img-container .hero-img-secondary {
+  bottom: 0;
+  right: 0;
+  width: 160px;
+  height: 160px;
+  z-index: 3;
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+}
+
+.profile-img-container:hover .hero-img-main {
+  transform: translate(-6px, -6px);
+}
+
+.profile-img-container:hover .hero-img-secondary {
+  transform: translate(6px, 6px);
 }
 
 .profile-img-container::after {
@@ -518,6 +554,11 @@ nav {
 html,
 body {
   overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 /* Interest cards - bold per-card colors */
@@ -1094,6 +1135,18 @@ body {
 }
 
 /* CREDLY & COURSERA (DARK THEMED FIX FOR CREDLY BADGES) */
+.badge-scroll {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-snap-type: x mandatory;
+}
+.badge-scroll .badge-wrapper {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+}
+
 .badge-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -1214,5 +1267,126 @@ footer {
   }
   .nav-links {
     display: none;
+  }
+  .grid-12 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  #about .card {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .research-pub a {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+  .contact .btn,
+  #contact .btn {
+    width: 100%;
+    max-width: 100%;
+    word-break: break-all;
+  }
+  footer .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-12 {
+    grid-template-columns: 1fr;
+  }
+  #about .card {
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .personality-grid {
+    grid-template-columns: 1fr;
+  }
+  .research-pub a {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+  }
+  #contact .btn {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+  footer {
+    padding: 1rem 0;
+  }
+  footer .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+}
+
+/* Hero collage responsive */
+@media (max-width: 768px) {
+  .profile-img-container {
+    width: 260px;
+    height: 260px;
+  }
+  .profile-img-container .hero-img-main {
+    width: 200px;
+    height: 200px;
+  }
+  .profile-img-container .hero-img-secondary {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-img-container {
+    width: 220px;
+    height: 220px;
+  }
+  .profile-img-container .hero-img-main {
+    width: 170px;
+    height: 170px;
+  }
+  .profile-img-container .hero-img-secondary {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Certifications & Badges responsive */
+@media (max-width: 768px) {
+  .badge-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+  .badge-wrapper {
+    padding: 10px;
+  }
+  .badge-wrapper iframe,
+  .badge-wrapper img {
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+  }
+  .coursera-grid {
+    grid-template-columns: 1fr;
+  }
+  .coursera-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .badge-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .badge-wrapper {
+    padding: 8px;
+  }
+  .badge-wrapper iframe {
+    width: 100%;
+    height: auto;
   }
 }
